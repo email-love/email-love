@@ -1,5 +1,6 @@
 # Publishes to npm when a release is made on GitHub, through npm's trusted publishing: no token is stored anywhere.
-# The release's tag says which package: core-v0.1.2 publishes @email-love/core, editor-v0.1.0 @email-love/editor.
+# The release's tag says which package: core-v0.1.2 publishes @email-love/core, editor-v0.1.0 @email-love/editor,
+# cli-v0.1.0 @email-love/cli.
 name: publish
 on:
   release:
@@ -26,7 +27,8 @@ jobs:
           case "$TAG" in
             core-v*) PACKAGE=@email-love/core; DIR=packages/core ;;
             editor-v*) PACKAGE=@email-love/editor; DIR=packages/editor ;;
-            *) echo "Tag $TAG names no package: use core-v1.2.3 or editor-v1.2.3"; exit 1 ;;
+            cli-v*) PACKAGE=@email-love/cli; DIR=packages/cli ;;
+            *) echo "Tag $TAG names no package: use core-v1.2.3, editor-v1.2.3 or cli-v1.2.3"; exit 1 ;;
           esac
           VERSION=$(node -p "require('./$DIR/package.json').version")
           [ "${TAG#*-v}" = "$VERSION" ] || { echo "Tag $TAG but $DIR/package.json is $VERSION"; exit 1; }

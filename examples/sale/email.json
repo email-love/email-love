@@ -1,0 +1,49 @@
+{
+  "subject": "30% off jackets and packs, through Monday",
+  "preheader": "Use code WINTER30 on every jacket and pack until Monday at midnight.",
+  "brand": {
+    "name": "Fernwood Supply",
+    "colors": { "primary": "#1f4d3a", "accent": "#a4472a", "background": "#f4efe6", "inverse": "#1f4d3a", "link": "#1f4d3a" },
+    "fonts": { "heading": "Bitter", "body": "Lato" },
+    "logo": { "src": "https://raw.githubusercontent.com/email-love/email-love-sdk/main/examples/assets/fernwood-logo.png", "alt": "Fernwood Supply", "width": 160 },
+    "logo_on_dark": { "src": "https://raw.githubusercontent.com/email-love/email-love-sdk/main/examples/assets/fernwood-logo-light.png", "alt": "Fernwood Supply", "width": 160 }
+  },
+  "blocks": [
+    { "component": "el_header_7" },
+    {
+      "component": "el_library_build_03_hero_5",
+      "fields": {
+        "image": { "placeholder": "Hero: two hikers in winter jackets on a snowy ridge, 1200x800" },
+        "headline": "<b>30% off. Four days.</b>",
+        "text": "Our winter sale is on: 30% off every jacket and pack, from Friday until Monday at midnight."
+      }
+    },
+    {
+      "component": "el_library_build_03_single_column_12",
+      "fields": {
+        "headline": "<b>Use code WINTER30</b>",
+        "text": "Enter it at checkout before Monday at midnight. It works on everything in Jackets and Packs.",
+        "button_label": "Shop the sale",
+        "button_url": "https://fernwood.example.com/sale"
+      }
+    },
+    {
+      "component": "ueds_product_grid_2",
+      "fields": {
+        "heading": "Our two best sellers",
+        "products": [
+          { "image": { "placeholder": "Product: Ridgeline Down Jacket in green, 600x600" }, "name": "Ridgeline Down Jacket", "price": "$174, was $249", "url": "https://fernwood.example.com/ridgeline-jacket", "button_label": "Shop" },
+          { "image": { "placeholder": "Product: Summit 40L Pack in gray, 600x600" }, "name": "Summit 40L Pack", "price": "$125, was $179", "url": "https://fernwood.example.com/summit-pack", "button_label": "Shop" }
+        ]
+      }
+    },
+    {
+      "component": "el_footer_2",
+      "fields": {
+        "text": "You're getting this email because you signed up at fernwood.example.com. Sale prices end Monday at 11:59 p.m. Pacific.",
+        "text_2": "Fernwood Supply, 200 Alder Street, Portland, OR 97204",
+        "text_3": "<b><a href=\"https://fernwood.example.com/help\" style=\"color:inherit;text-decoration:none;\">Help</a>  I  <a href=\"https://fernwood.example.com/returns\" style=\"color:inherit;text-decoration:none;\">Returns</a>  I  <a href=\"{{ unsubscribe_url }}\" style=\"color:inherit;text-decoration:underline;\">Unsubscribe</a></b>"
+      }
+    }
+  ]
+}

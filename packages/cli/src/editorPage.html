@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{name}} · Email Love Editor</title>
+  <link rel="stylesheet" href="{{base}}/editor/style.css">
+  <script type="importmap">
+    { "imports": {
+      "react": "{{base}}/vendor/react.js",
+      "react/jsx-runtime": "{{base}}/vendor/react-jsx-runtime.js",
+      "react-dom": "{{base}}/vendor/react-dom.js",
+      "react-dom/client": "{{base}}/vendor/react-dom-client.js"
+    } }
+  </script>
+  <style>
+    html, body { margin: 0; height: 100%; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    body { display: flex; flex-direction: column; }
+    body > header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #e4e4e7; font-size: 14px; }
+    body > header #status { margin-right: auto; color: #52525b; }
+    body > header a { color: #0a79cc; }
+    #editor { flex: 1; min-height: 0; }
+  </style>
+</head>
+<body>
+  <header><strong>{{name}}</strong><span id="status">Loading…</span><a href="{{builder}}" target="_blank" rel="noopener">Email Love Builder</a></header>
+  <div id="editor"></div>
+  <script type="module">
+    import { mountEmailLoveEditor } from '{{base}}/editor/index.js'
+
+    const status = document.getElementById('status')
+    const words = { loading: 'Loading…', saved: 'Saved to the file', unsaved: 'Unsaved changes', saving: 'Saving…', 'save-failed': "Couldn't save", 'load-failed': "Couldn't open the email" }
+    const designSystem = await fetch('{{base}}/api/design-system').then(r => r.json())
+    const editor = mountEmailLoveEditor(document.getElementById('editor'), {
+      name: document.title.split(' · ')[0],
+      designSystem,
+      email: {
+        open: async () => fetch('{{base}}/api/email').then(r => r.json()),
+        save: async email => {
+          const response = await fetch('{{base}}/api/email', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(email) })
+          if (!response.ok) throw new Error((await response.json()).error || 'Not saved')
+        },
+      },
+      // Emails need pictures at https addresses: paste an address into a picture's field instead.
+      images: { upload: async () => { throw Object.assign(new Error('Pictures need an https address here: paste one into the picture field.'), { retry: false }) } },
+    })
+    const session = await editor.ready
+    status.textContent = words.saved
+    session.subscribe(({ status: now }) => { status.textContent = words[now] || now })
+  </script>
+</body>
+</html>

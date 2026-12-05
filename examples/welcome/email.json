@@ -1,0 +1,61 @@
+{
+  "subject": "Welcome to Halcyon Tea",
+  "preheader": "Here's what's coming in your first box, and 15% off to start.",
+  "brand": {
+    "name": "Halcyon Tea",
+    "colors": { "primary": "#5b3a29", "secondary": "#6f8f72", "accent": "#6f8f72", "background": "#faf6f0", "inverse": "#5b3a29", "link": "#5b3a29" },
+    "fonts": { "heading": "Fraunces", "body": "Inter" },
+    "logo": { "src": "https://raw.githubusercontent.com/email-love/email-love-sdk/main/examples/assets/halcyon-logo.png", "alt": "Halcyon Tea", "width": 160 },
+    "logo_on_dark": { "src": "https://raw.githubusercontent.com/email-love/email-love-sdk/main/examples/assets/halcyon-logo-light.png", "alt": "Halcyon Tea", "width": 160 }
+  },
+  "blocks": [
+    { "component": "el_header_7" },
+    {
+      "component": "el_library_build_03_hero_5",
+      "fields": {
+        "image": { "placeholder": "Hero: a teapot and two cups on a wooden table, 1200x800" },
+        "headline": "<b>Welcome to Halcyon</b>",
+        "text": "Thanks for joining. Every month we pack a box of loose-leaf tea from small farms, with a card on how to steep each one."
+      }
+    },
+    {
+      "component": "el_single_column_8",
+      "fields": {
+        "headline": "<b>What happens next</b>",
+        "text": "Your first box ships within two days of your first order. After that it ships on the 1st of every month. You can skip a month or change your teas from your account at any time."
+      }
+    },
+    {
+      "component": "el_three_column_3",
+      "fields": {
+        "image": { "placeholder": "Icon: tea leaf, 150x150" },
+        "headline": "<b>Four teas a month</b>",
+        "text": "Picked each season, packed the week they ship.",
+        "image_2": { "placeholder": "Icon: steeping timer, 150x150" },
+        "headline_2": "<b>Steeping guides</b>",
+        "text_2": "Water temperature and time for every tea.",
+        "image_3": { "placeholder": "Icon: price tag, 150x150" },
+        "headline_3": "<b>Member prices</b>",
+        "text_3": "10% off anything else in the shop, always."
+      }
+    },
+    {
+      "component": "el_single_column_24",
+      "fields": {
+        "headline": "<b>15% OFF</b>",
+        "text": "Take 15% off your first order. The code works on any subscription or anything in the shop, until the end of the month.",
+        "headline_2": "<b>Code:</b> HELLO15",
+        "button_label": "Choose your first box",
+        "button_url": "https://halcyon.example.com/first-box"
+      }
+    },
+    {
+      "component": "el_footer_1",
+      "fields": {
+        "text": "You're getting this email because you created an account at halcyon.example.com. Questions? Reply to this email and a person will answer.",
+        "text_2": "Halcyon Tea, 48 Harbor Road, Burlington, VT 05401",
+        "text_3": "<b><a href=\"{{ unsubscribe_url }}\" style=\"color:inherit;text-decoration:underline;\">Unsubscribe</a></b>"
+      }
+    }
+  ]
+}

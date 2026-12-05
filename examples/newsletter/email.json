@@ -1,0 +1,48 @@
+{
+  "subject": "The Margin #42: forms people finish",
+  "preheader": "A shorter checkout, writing before drawing, and a contrast checker we use every day.",
+  "brand": {
+    "name": "Northbeam",
+    "colors": { "primary": "#2b50ff", "secondary": "#16161d", "accent": "#2b50ff", "text": "#16161d", "background": "#f2f2f5", "inverse": "#16161d", "link": "#2b50ff" },
+    "fonts": { "heading": "Space Grotesk", "body": "Inter" },
+    "logo": { "src": "https://raw.githubusercontent.com/email-love/email-love-sdk/main/examples/assets/northbeam-logo.png", "alt": "Northbeam", "width": 150 },
+    "logo_on_dark": { "src": "https://raw.githubusercontent.com/email-love/email-love-sdk/main/examples/assets/northbeam-logo-light.png", "alt": "Northbeam", "width": 150 }
+  },
+  "blocks": [
+    { "component": "el_header_7" },
+    { "component": "el_single_column_17", "fields": { "headline": "<b>The Margin #42</b>" } },
+    {
+      "component": "el_single_column_8",
+      "fields": {
+        "headline": "<b>Forms people finish</b>",
+        "text": "Most of our work this month was on forms: sign-ups, checkouts and one very long insurance claim. The lesson each time was the same. Ask for less, ask for it later, and say why you need it. Here are three things from the studio."
+      }
+    },
+    {
+      "component": "el_library_build_04_two_column_36",
+      "fields": {
+        "image": { "placeholder": "Case study: checkout screens on a phone, 600x600" },
+        "headline": "<b>01. Six steps to three</b>",
+        "text": "How we rebuilt a furniture store's checkout. Completed orders went up 18% in the first month.",
+        "text_2": "Case study, 6 min read",
+        "image_2": { "placeholder": "Essay: a notebook with written notes beside a laptop, 600x600" },
+        "headline_2": "<b>02. Write it first</b>",
+        "text_3": "Why we write the words of a screen before anyone opens a design tool, and what it changes in review.",
+        "text_4": "Essay, 4 min read",
+        "image_3": { "placeholder": "Tool: two color swatches with a contrast score, 600x600" },
+        "headline_3": "<b>03. Contrast, checked</b>",
+        "text_5": "The free contrast checker we use on every project, and the two settings we change on day one.",
+        "text_6": "Tool, 2 min read"
+      }
+    },
+    { "component": "el_library_build_04_button_1", "fields": { "button_label": "Read the full issue", "button_url": "https://northbeam.example.com/the-margin/full-issue-42" } },
+    {
+      "component": "el_footer_1",
+      "fields": {
+        "text": "You're getting The Margin because you subscribed at northbeam.example.com. It comes once a month.",
+        "text_2": "Northbeam Studio, 120 Grand Street, Brooklyn, NY 11249",
+        "text_3": "<b><a href=\"{{ unsubscribe_url }}\" style=\"color:inherit;text-decoration:underline;\">Unsubscribe</a></b>"
+      }
+    }
+  ]
+}

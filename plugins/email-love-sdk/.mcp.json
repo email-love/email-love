@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "email-love": {
+      "command": "npx",
+      "args": ["-y", "@email-love/cli", "mcp"]
+    }
+  }
+}

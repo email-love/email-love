@@ -1,0 +1,15 @@
+{
+  "name": "email-love-sdk",
+  "displayName": "Email Love open-source email builder",
+  "description": "Build email-ready HTML emails from design-system components instead of writing email HTML by hand. Adds the Email Love MCP server (@email-love/cli) and a skill for using it.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Email Love",
+    "email": "hello@emaillove.com",
+    "url": "https://emaillove.com"
+  },
+  "homepage": "https://github.com/email-love/email-love-sdk/tree/main/packages/cli#readme",
+  "repository": "https://github.com/email-love/email-love-sdk",
+  "license": "BSD-3-Clause",
+  "keywords": ["email", "html-email", "email-builder", "mjml", "newsletter", "mcp"]
+}

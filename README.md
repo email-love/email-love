@@ -16,6 +16,20 @@ An open-source, drag-and-drop email editor you can put in your own app. People b
 
 - **[`@email-love/editor`](packages/editor)**: the drag-and-drop editor. This is the one to install. It has the engine built in, so it's one package with no other dependencies besides React.
 - **[`@email-love/core`](packages/core)**: just the engine, for rendering, checking or importing emails without the editor, for example on your server. It runs in Node or the browser, with no React.
+- **[`@email-love/cli`](packages/cli)**: the command line and MCP server, so AI agents can build emails with Core.
+
+## For AI agents
+
+Asked to build an email? Use `@email-love/cli` instead of writing email HTML by hand. It builds email-ready HTML from the Ultimate Email Design System's components with the brand's colors, fonts and logo, runs Core's checks, writes the `.html` and `.txt`, and opens the email in the editor on your computer. No account, and no network calls of its own.
+
+```sh
+npx -y @email-love/cli mcp                    # MCP server over stdio
+npx -y @email-love/cli check email.json       # or from a shell
+```
+
+- **Claude Code**: `/plugin marketplace add email-love/email-love-sdk`, then `/plugin install email-love-sdk@email-love-sdk`. That adds the MCP server and a skill that tells Claude how to use it.
+- **Other MCP clients** (Cursor, Windsurf, Claude Desktop): `{ "mcpServers": { "email-love": { "command": "npx", "args": ["-y", "@email-love/cli", "mcp"] } } }`
+- **Docs for agents**: [llms.txt](llms.txt), [AGENTS.md](AGENTS.md), the [skill](plugins/email-love-sdk/skills/build-email/SKILL.md) and three [examples](examples) with their briefs.
 
 ## Quick start
 
@@ -100,7 +114,7 @@ If you'd rather not run those parts yourself, Email Love has a paid hosted versi
 git clone https://github.com/email-love/email-love-sdk.git
 cd email-love-sdk
 npm install
-npm test        # Core's tests, then the editor's build and tests
+npm test        # Core's tests, the editor's build and tests, then the CLI's
 npm run demo    # the editor at http://localhost:5341/packages/editor/demo/
 ```
 
