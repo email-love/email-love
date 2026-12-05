@@ -1,6 +1,6 @@
-import { l as at, k as ct, m as lt, n as le, o as ve, q as ut, v as ft, x as dt, y as mt, z as pt, A as be, B as Ue, L as ht, C as gt, D as bt, s as wt, u as yt, E as Xe, F as Ce, G as kt, H as xt, I as $t, J as St } from "./chunks/render-Yj_A5r4E.js";
+import { l as at, g as ct, j as lt, k as le, m as ve, n as ut, o as ft, q as dt, v as mt, x as pt, y as be, z as Ue, L as ht, A as gt, B as bt, s as wt, u as yt, C as Xe, D as Ce, E as kt, F as xt, G as $t, H as St } from "./chunks/render-CVZ6HuWX.js";
 import { p as we, P as _t } from "./chunks/edsContent-B48V_YkK.js";
-import { g as Oe } from "./chunks/edsComponentEditing-DBGLived.js";
+import { g as Oe } from "./chunks/edsComponentEditing-DydNMWqO.js";
 import { p as Et } from "./chunks/words-D3WQPwjb.js";
 import { c as jt } from "./chunks/index-DvzNaUh1.js";
 const ae = (e) => {
@@ -26,11 +26,11 @@ function Nt(e) {
   const { y: t, x: n } = lt({ y: e.padding_y, x: e.padding_x, size: e.font_size });
   return { ...e, padding_y: t, padding_x: n };
 }
-const Ke = "https://unsubscribe.com", Ct = 1e3, Ot = 2e4, Ge = /\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}|\*\|[\s\S]*?\|\*|%%[\s\S]*?%%|<%[\s\S]*?%>|\[\[[\s\S]*?\]\]/g, Rt = new RegExp(Ge.source), Le = /\bunsubscribe\b/i, It = /^opt[\s-]?out[.!]?$/i, Ve = /preference/i, At = /^(?:please\s+)?(?:click\s+)?(?:here|this link)[.!]?$/i, Mt = /\balt\s*=\s*(?:"([^"]*)"|'([^']*)')/gi, Re = /(^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i, Ee = (e) => String(e).replace(/<[^>]*>/g, " ").replace(Ge, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim(), zt = (e) => [...String(e).matchAll(Mt)].map((t) => t[1] ?? t[2]).join(" "), Ye = (e) => !Ve.test(e) && (Le.test(e) || It.test(e));
+const Ke = "https://unsubscribe.com", Ct = 1e3, Ot = 2e4, Ge = /\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}|\*\|[\s\S]*?\|\*|%%[\s\S]*?%%|<%[\s\S]*?%>|\[\[[\s\S]*?\]\]/g, Rt = new RegExp(Ge.source), Le = /\bunsubscribe\b/i, At = /^opt[\s-]?out[.!]?$/i, Ve = /preference/i, It = /^(?:please\s+)?(?:click\s+)?(?:here|this link)[.!]?$/i, Mt = /\balt\s*=\s*(?:"([^"]*)"|'([^']*)')/gi, Re = /(^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i, Ee = (e) => String(e).replace(/<[^>]*>/g, " ").replace(Ge, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim(), zt = (e) => [...String(e).matchAll(Mt)].map((t) => t[1] ?? t[2]).join(" "), Ye = (e) => !Ve.test(e) && (Le.test(e) || At.test(e));
 function Ft(e, t = "") {
   const n = Ee(e) || zt(e);
   if (Ye(n)) return !0;
-  if (!At.test(n)) return !1;
+  if (!It.test(n)) return !1;
   const o = Ee(t).split(/[.!?]\s/).pop();
   return Le.test(o) && !Ve.test(o);
 }
@@ -74,7 +74,7 @@ function Wt(e) {
 function Pt(e, t) {
   return Ye(Ee(e)) ? Ze(t) ?? t : t;
 }
-const Dt = ve(), Je = ve(Dt.resolve("mjml")), Ie = Je("mjml-core"), qt = ve(Je.resolve("mjml-core")), Ae = qt("mjml-parser-xml"), Ut = Ae.default || Ae, Xt = Ie.components || Ie.default?.components || {}, Kt = /* @__PURE__ */ new Set([
+const Dt = ve(), Je = ve(Dt.resolve("mjml")), Ae = Je("mjml-core"), qt = ve(Je.resolve("mjml-core")), Ie = qt("mjml-parser-xml"), Ut = Ie.default || Ie, Xt = Ae.components || Ae.default?.components || {}, Kt = /* @__PURE__ */ new Set([
   "mj-text",
   "mj-button",
   "mj-raw",
@@ -189,20 +189,20 @@ function nn(e, { bodyWidth: t, usedWeights: n = !1 } = {}) {
     const U = (F, ee) => {
       const Z = se(F.attributes["background-color"]);
       Z && ["mj-wrapper", "mj-section", "mj-column"].includes(F.tagName) && ((ye(Z) ? r : (tn(Z), o)).add(Z), ee = Z);
-      const A = F.attributes;
+      const I = F.attributes;
       if (F.tagName === "mj-text") {
-        const V = se(A.color), J = String(F.content || "").replace(/<[^>]+>/g, "").trim().length || 1;
+        const V = se(I.color), J = String(F.content || "").replace(/<[^>]+>/g, "").trim().length || 1;
         V && (ee && ye(ee) ? f : u).add(V, J);
-        const te = Y(A["font-size"]) || 13;
-        d.push({ size: te, lh: A["line-height"], weight: A["font-weight"] || "400", len: J }), A["font-family"] && (te >= 22 ? k : w).add(A["font-family"], J);
+        const te = Y(I["font-size"]) || 13;
+        d.push({ size: te, lh: I["line-height"], weight: I["font-weight"] || "400", len: J }), I["font-family"] && (te >= 22 ? k : w).add(I["font-family"], J);
       }
-      F.tagName === "mj-button" && (h.add(se(A["background-color"])), l.add(se(A.color)), a.add(A["border-radius"]), i.add(A["font-size"]), A["font-family"] && w.add(A["font-family"], 5)), F.children.forEach((V) => U(V, ee));
+      F.tagName === "mj-button" && (h.add(se(I["background-color"])), l.add(se(I.color)), a.add(I["border-radius"]), i.add(I["font-size"]), I["font-family"] && w.add(I["font-family"], 5)), F.children.forEach((V) => U(V, ee));
     };
     U(v, null);
   }
   const c = o.ranked(), g = r.ranked(), x = u.ranked(), y = c[0] || "#ffffff", b = h.ranked()[0] || x[0] || "#000000", m = me(w.ranked()[0] || k.ranked()[0] || "Arial, Helvetica, sans-serif"), T = me(k.ranked()[0] || w.ranked()[0] || "Arial, Helvetica, sans-serif"), S = [...d].sort((v, U) => U.size - v.size)[0] || { size: 32, lh: "1.2", weight: "700" }, L = new D();
   d.filter((v) => v.size <= 18).forEach((v) => L.add(`${v.size}|${v.lh || ""}|${v.weight}`, v.len));
-  const [z, I, _] = (L.ranked()[0] || "16||400").split("|"), H = (v, U) => {
+  const [z, A, _] = (L.ranked()[0] || "16||400").split("|"), H = (v, U) => {
     if (!v) return Math.round(U * 1.3);
     if (String(v).endsWith("px")) return Y(v);
     if (String(v).endsWith("%")) return Math.round(parseFloat(v) / 100 * U);
@@ -230,7 +230,7 @@ function nn(e, { bodyWidth: t, usedWeights: n = !1 } = {}) {
     },
     type: {
       h1: { size: S.size, line_height: H(S.lh, S.size), weight: parseInt(S.weight, 10) || 700, space_after: 0 },
-      body: { size: parseFloat(z), line_height: H(I, parseFloat(z)), weight: parseInt(_, 10) || 400, space_after: 0 },
+      body: { size: parseFloat(z), line_height: H(A, parseFloat(z)), weight: parseInt(_, 10) || 400, space_after: 0 },
       small: { size: 12, line_height: 18, weight: 400, space_after: 0 }
     },
     button: {
@@ -308,8 +308,8 @@ function mn(e, { isFirst: t, isLast: n, preserveSourceContent: o = !1, asDesigne
     if (d.tagName === "mj-text") {
       const x = be(we(xe(d.content))).trim();
       if (x && Ue(x)) {
-        const I = l("code");
-        f.push({ key: I, type: "code", label: gt(x), hint: ht, default: x }), d.tagName = "mj-raw", d.attributes = {}, d.content = `{{{${I}}}}`, i.push(I);
+        const A = l("code");
+        f.push({ key: A, type: "code", label: gt(x), hint: ht, default: x }), d.tagName = "mj-raw", d.attributes = {}, d.content = `{{{${A}}}}`, i.push(A);
         return;
       }
       const y = Wt(xe(d.content));
@@ -320,7 +320,7 @@ function mn(e, { isFirst: t, isLast: n, preserveSourceContent: o = !1, asDesigne
         key: S,
         group: `col${a.columns}`,
         type: R ? "rich_text" : "text",
-        label: S.replace(/_/g, " ").replace(/^\w/, (I) => I.toUpperCase()),
+        label: S.replace(/_/g, " ").replace(/^\w/, (A) => A.toUpperCase()),
         required: T,
         max_length: Math.max(40, Math.ceil(L.length * 2)),
         default: z
@@ -400,8 +400,8 @@ function hn(e, t, n) {
     const x = l(c);
     let y = "";
     if (c.sideBySide && a.get(x) > 1) {
-      const m = g.some((_) => _.node.tagName === "mj-text" && nt.test(tt(_.field.default).replace(pe, "0"))), T = g.find((_) => _.node.tagName === "mj-image"), R = T && (Y(T.node.attributes.width) || 600) <= 96, S = g.every((_) => _.node.tagName === "mj-image"), L = m ? "Product" : R ? "Benefit" : S ? "Picture" : T ? "Tile" : "Column", z = `${L}|${x}`, I = (i.get(z) || 0) + 1;
-      i.set(z, I), y = `${L} ${I}`;
+      const m = g.some((_) => _.node.tagName === "mj-text" && nt.test(tt(_.field.default).replace(pe, "0"))), T = g.find((_) => _.node.tagName === "mj-image"), R = T && (Y(T.node.attributes.width) || 600) <= 96, S = g.every((_) => _.node.tagName === "mj-image"), L = m ? "Product" : R ? "Benefit" : S ? "Picture" : T ? "Tile" : "Column", z = `${L}|${x}`, A = (i.get(z) || 0) + 1;
+      i.set(z, A), y = `${L} ${A}`;
     }
     const b = {};
     for (const { node: m, field: T } of g) {
@@ -409,10 +409,10 @@ function hn(e, t, n) {
       if (m.tagName === "mj-image") {
         const S = Y(m.attributes.width) || 600, L = !y && !k && (n === "header" || n === "footer") && S <= 260;
         L && k++;
-        const z = L ? "Logo" : S <= 96 ? "Icon" : y && g.every((H) => H.node.tagName === "mj-image") ? "" : n === "hero" && !y ? "Hero image" : "Image", I = z ? R(z) : y;
-        d(T, I);
+        const z = L ? "Logo" : S <= 96 ? "Icon" : y && g.every((H) => H.node.tagName === "mj-image") ? "" : n === "hero" && !y ? "Hero image" : "Image", A = z ? R(z) : y;
+        d(T, A);
         const _ = /\{\{\s*([\w.]+)\s*\}\}/.exec(m.attributes.href || "")?.[1];
-        _ && o.has(_) && d(o.get(_), `${I} link`);
+        _ && o.has(_) && d(o.get(_), `${A} link`);
       } else if (m.tagName === "mj-button") {
         w++;
         const S = y ? R("Button") : w === 1 ? "Button" : `${Te(w)}button`;
@@ -466,8 +466,8 @@ async function bn(e, { mjml2html: t, bodyWidth: n, preserveSourceContent: o = !1
   for (const [b, m] of a.entries()) {
     const T = f ? ut(m.node) : null;
     en(m.node), on(m.node, i, d, { reservePageBackground: r });
-    const R = mn(m.node, { isFirst: u && b === 0, isLast: u && b === a.length - 1, preserveSourceContent: o, asDesigned: f, editableBackgrounds: h }), { category: S, counts: L, logic: z } = R, I = m.fields?.length ? gn(fe(m.node), R.fields, structuredClone(m.fields)) : R.fields, _ = m.category && m.category !== "content" ? m.category : S;
-    f && hn(m.node, I, _);
+    const R = mn(m.node, { isFirst: u && b === 0, isLast: u && b === a.length - 1, preserveSourceContent: o, asDesigned: f, editableBackgrounds: h }), { category: S, counts: L, logic: z } = R, A = m.fields?.length ? gn(fe(m.node), R.fields, structuredClone(m.fields)) : R.fields, _ = m.category && m.category !== "content" ? m.category : S;
+    f && hn(m.node, A, _);
     let H = He(m.name || `${_}_${b + 1}`), K = 2;
     for (; c.has(H); ) H = `${He(m.name || _)}_${K++}`;
     c.add(H);
@@ -478,7 +478,7 @@ async function bn(e, { mjml2html: t, bodyWidth: n, preserveSourceContent: o = !1
       zone: _ === "header" ? "header" : _ === "footer" ? "footer" : "body",
       version: 1,
       description: `${We[_] || "Content"} module with ${L.columns || 1} column${L.columns === 1 ? "" : "s"}, ${L.texts} text block${L.texts === 1 ? "" : "s"} and ${L.images} image${L.images === 1 ? "" : "s"}. (Imported; description to be written.)`,
-      fields: I,
+      fields: A,
       template: T?.length ? ft(fe(m.node), T) : fe(m.node),
       source: { imported: !0 }
     };
@@ -542,11 +542,11 @@ function Rn(e) {
   const t = On(e.slice(3, -3)).trim();
   return /^ENDIF$/i.test(t) ? $("close", "ampscript", "if") : /^NEXT(?:\s+@\w+)?$/i.test(t) ? $("close", "ampscript", "for") : /^ELSE$/i.test(t) || /^ELSEIF\b/i.test(t) && $e(t, "ELSEIF", "THEN") ? $("branch", "ampscript", "if") : $e(t, "IF", "THEN") && !/\bENDIF\b/i.test(t) ? $("open", "ampscript", "if") : $e(t, "FOR", "DO") && !/\bNEXT\b/i.test(t) ? $("open", "ampscript", "for") : $("standalone", "ampscript", /\b(?:SET|VAR)\b/i.test(t) ? "set" : "code");
 }
-function In(e) {
+function An(e) {
   const t = (/^<\/?[#@]([\w.]+)/.exec(e)?.[1] || "").toLowerCase();
   return e[1] === "@" || e.startsWith("</@") ? $("standalone", "ftl", "include") : e.startsWith("</#") ? $("close", "ftl", t) : jn.has(t) && !e.endsWith("/>") ? $("open", "ftl", t) : Tn.has(t) ? $("branch", "ftl", t === "sep" ? "list" : "if") : $("standalone", "ftl", ["assign", "local", "global", "setting"].includes(t) ? "set" : ["include", "import"].includes(t) ? "include" : "code");
 }
-const An = /\{\{(?:[^{}\u0000]|\{(?![%#])[^{}\u0000]{0,200}\}){1,500}\}\}/y, Mn = /%%[A-Za-z_][\w .:-]{0,62}%%/y, zn = /\*\|[A-Za-z_][^|<>\u0000]{0,200}?\|\*/y, Fn = /\[\[[^[\]<>\u0000]{1,200}\]\]/y, Bn = /\[%[A-Za-z_]\w{0,60}%\]/y, Hn = /\{\$[A-Za-z_][\w.]{0,60}\}/y, Wn = /\$!?\{[^{}<>\u0000]{1,200}\}/y, Pn = /<\/?[#@][A-Za-z][\w.]{0,60}(?:\s[^<>\u0000]{0,500})?\/?>/y, Dn = /#\{?(if|elseif|foreach|set|macro|define|parse|include|evaluate)\}?\s*\((?:[^()<>\u0000]|\([^()<>\u0000]{0,200}\)){0,300}\)/y, qn = /#\{?(else|end|break|stop)\}?(?![\w])/y, Un = /\{(?:(if|elseif|foreach)\s[^{}<>\u0000]{1,300}|(else|\/if|\/foreach))\}/y, Xn = /%[A-Z][A-Z0-9_]{1,40}%/y, P = (e, t, n) => (e.lastIndex = n, e.exec(t)?.[0] ?? null);
+const In = /\{\{(?:[^{}\u0000]|\{(?![%#])[^{}\u0000]{0,200}\}){1,500}\}\}/y, Mn = /%%[A-Za-z_][\w .:-]{0,62}%%/y, zn = /\*\|[A-Za-z_][^|<>\u0000]{0,200}?\|\*/y, Fn = /\[\[[^[\]<>\u0000]{1,200}\]\]/y, Bn = /\[%[A-Za-z_]\w{0,60}%\]/y, Hn = /\{\$[A-Za-z_][\w.]{0,60}\}/y, Wn = /\$!?\{[^{}<>\u0000]{1,200}\}/y, Pn = /<\/?[#@][A-Za-z][\w.]{0,60}(?:\s[^<>\u0000]{0,500})?\/?>/y, Dn = /#\{?(if|elseif|foreach|set|macro|define|parse|include|evaluate)\}?\s*\((?:[^()<>\u0000]|\([^()<>\u0000]{0,200}\)){0,300}\)/y, qn = /#\{?(else|end|break|stop)\}?(?![\w])/y, Un = /\{(?:(if|elseif|foreach)\s[^{}<>\u0000]{1,300}|(else|\/if|\/foreach))\}/y, Xn = /%[A-Z][A-Z0-9_]{1,40}%/y, P = (e, t, n) => (e.lastIndex = n, e.exec(t)?.[0] ?? null);
 function Kn(e, t = st(e)) {
   const n = [], o = /* @__PURE__ */ new Map(), r = (l, a) => {
     const i = o.get(l);
@@ -566,7 +566,7 @@ function Kn(e, t = st(e)) {
     else if (a.startsWith("{{!"))
       i = u(l, "{{!", "}}", 2e3), w = i && $("standalone", "hbs", "comment");
     else if (a.startsWith("{{"))
-      i = P(An, e, l), w = i && Ln(i);
+      i = P(In, e, l), w = i && Ln(i);
     else if (a.startsWith("{%"))
       i = u(l, "{%", "%}", 1500), w = i && Nn(i, t);
     else if (a.startsWith("{#"))
@@ -596,7 +596,7 @@ function Kn(e, t = st(e)) {
     else if (a.startsWith("<%"))
       i = u(l, "<%", "%>", 4e3), i && (w = i[2] === "=" ? { kind: "tag", asText: !0 } : /^<%(?:#|--)/.test(i) ? $("standalone", "erb", "comment") : $("standalone", "erb", /\b(?:for|foreach|while|each)\b/.test(i) ? "for" : /\b(?:if|else|elsif|unless|switch|case)\b/.test(i) ? "if" : "code"));
     else if (a[0] === "<")
-      i = P(Pn, e, l), w = i && In(i);
+      i = P(Pn, e, l), w = i && An(i);
     else if (a[0] === "#" && t.velocity) {
       const k = P(Dn, e, l), d = k ? null : P(qn, e, l);
       i = k || d;
@@ -733,7 +733,7 @@ function cs({ html: e, name: t } = {}, n, { keepImage: o = () => null } = {}) {
     }
     return /\s/.test(p.slice(X)) ? E() : (O += p.slice(X), C(b(O, !1)) ? { href: O, parts: M } : E());
   }
-  function I(s) {
+  function A(s) {
     const p = String(s || "").replace(De, ""), j = y(p);
     Se(j).pieces.forEach(m);
     const C = (M) => Xe(M, "");
@@ -801,7 +801,7 @@ function cs({ html: e, name: t } = {}, n, { keepImage: o = () => null } = {}) {
   for (const { start: s, text: p } of U) for (const j of y(p)) q.push({ ...j, start: j.start + s, end: j.end + s });
   const { hidden: F } = Se(q.filter((s) => s.hides || s.role === "close" && s.family === "liquid" && s.name === "comment")), ee = (s, p = s) => F.some(([j, C]) => s >= j && p <= C), Z = q.filter((s) => !ee(s.start, s.end));
   Se(Z).pieces.forEach(m), H.forEach(m);
-  const A = [
+  const I = [
     ...F.filter(([s, p]) => p > s).map(([s, p]) => ({ start: s, end: p, parts: [] })),
     ...Z.map((s) => ({ start: s.start, end: s.end, parts: s.kind === "logic" ? s.role === "branch" ? [{ text: " " }] : [] : [T(s)] }))
   ].sort((s, p) => s.start - p.start);
@@ -811,11 +811,11 @@ function cs({ html: e, name: t } = {}, n, { keepImage: o = () => null } = {}) {
       s.image && ee(s.at) && (s.dropped = !0);
       continue;
     }
-    for (; V < A.length && A[V].end <= s.start; ) V++;
+    for (; V < I.length && I[V].end <= s.start; ) V++;
     const p = [];
     let j = s.start;
-    for (let C = V; C < A.length && A[C].start < s.end; C++) {
-      const N = A[C];
+    for (let C = V; C < I.length && I[C].start < s.end; C++) {
+      const N = I[C];
       N.start > j && p.push({ text: s.text.slice(j - s.start, N.start - s.start) }), N.start >= s.start && p.push(...N.parts), j = Math.max(j, Math.min(N.end, s.end));
     }
     j < s.end && p.push({ text: s.text.slice(j - s.start) }), s.parts = p;
@@ -849,7 +849,7 @@ function cs({ html: e, name: t } = {}, n, { keepImage: o = () => null } = {}) {
     else if (s.image) {
       if (s.dropped) continue;
       ge();
-      const p = I(s.image.alt);
+      const p = A(s.image.alt);
       if (p.length > 1e3) throw new W(422, "An image description is too long. Shorten its alt text to 1,000 characters or fewer.");
       const j = [...s.marks].reverse().find((O) => O.href);
       j && L(j.parts);

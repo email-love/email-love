@@ -1,0 +1,10 @@
+.eds-presence { display: flex; align-items: center; padding: 0 6px; flex-shrink: 0; }
+.eds-presence-avatar { width: 32px; height: 32px; border: 2px solid white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: 600; line-height: 1; margin-left: -6px; overflow: hidden; box-shadow: 0 0 0 1px #e4e4e7; flex-shrink: 0; }
+.eds-presence-avatar:first-child { margin-left: 0; }
+.eds-presence-avatar:hover, .eds-presence-avatar:focus-visible { z-index: 1; outline: 2px solid #18a0fb; outline-offset: 2px; }
+.eds-presence-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.eds-presence-overflow { background: #f4f4f5; color: #52525b; }
+.eds-presence-status { display: inline-flex; gap: 6px; align-items: center; border: 0; background: transparent; color: #71717a; font-size: 11px; padding: 4px 6px; white-space: nowrap; }
+.eds-presence-status:not(:disabled) { cursor: pointer; }
+.eds-presence-dot { width: 6px; height: 6px; border-radius: 50%; background: #a1a1aa; }
+.eds-presence-dot.is-pending { background: #18a0fb; }

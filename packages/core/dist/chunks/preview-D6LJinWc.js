@@ -1,8 +1,8 @@
-import { c as Qe, a as Je, b as et, t as tt, d as nt, i as Le, p as Re, e as st, u as rt, f as ot, h as it, g as lt, w as at, M as W, j as ct, r as ut, s as ft } from "./render-Yj_A5r4E.js";
-import { e as ht, p as dt } from "./edsContent-B48V_YkK.js";
-import { p as pt, O as gt } from "./words-D3WQPwjb.js";
-import { createDesignSystem as mt } from "../design-system.js";
-import { i as bt } from "./edsComponentEditing-DBGLived.js";
+import { c as Qe, t as Je, a as et, i as Le, p as Re, e as tt, u as nt, b as st, h as rt, d as ot, w as it, M as W, f as lt, r as at, s as ct } from "./render-CVZ6HuWX.js";
+import { e as ut, p as ft } from "./edsContent-B48V_YkK.js";
+import { p as ht, O as dt } from "./words-D3WQPwjb.js";
+import { createDesignSystem as pt } from "../design-system.js";
+import { i as gt, c as mt, a as bt } from "./edsComponentEditing-DydNMWqO.js";
 const pe = ["braze", "iterable", "sfmc", "customerio", "marketo", "beehiiv", "dotdigital", "html"], wt = [
   "klaviyo",
   "mailchimp",
@@ -51,7 +51,7 @@ function xt(e) {
       preheader: String(s.preheader || "").slice(0, 300),
       ...ge.includes(s.esp) ? { esp: s.esp } : {},
       // Which account on that platform: for what's offered and what Share lists first. Exports don't read it.
-      ...ge.includes(s.esp) && bt(s.espAccount) ? { espAccount: s.espAccount } : {},
+      ...ge.includes(s.esp) && gt(s.espAccount) ? { espAccount: s.espAccount } : {},
       .../^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(String(s.lang || "")) ? { lang: String(s.lang) } : {},
       ...["auto", "ltr", "rtl"].includes(s.dir) ? { dir: s.dir } : {},
       ...St.test(String(s.brandProfile || "")) ? { brandProfile: String(s.brandProfile) } : {},
@@ -59,7 +59,7 @@ function xt(e) {
       // Real headings: which section's headline is a heading (render.js numbers them H1, then H2, in order).
       ...n(s.headings) ? { headings: n(s.headings) } : {},
       // Email settings › Content background: behind transparent rows. Absent, it follows the design system's.
-      ...ht(s) ? { contentBackground: s.contentBackground } : {},
+      ...ut(s) ? { contentBackground: s.contentBackground } : {},
       ...s.utm && typeof s.utm == "object" ? { utm: Object.fromEntries(Ce.filter((i) => i in s.utm).map((i) => [i, String(s.utm[i] ?? "").replace(/"/g, "").slice(0, 255)])) } : {},
       blocks: s.blocks.map((i, l) => ({
         id: String(i.id || `b${l + 1}`).slice(0, 40),
@@ -78,17 +78,17 @@ function xt(e) {
     return i.length ? Object.fromEntries(i) : null;
   }
   function r(s) {
-    const { value: i, error: l } = Je(s.spaceAbove);
+    const { value: i, error: l } = bt(s.spaceAbove);
     if (l) throw new e(422, l);
     return i ? { spaceAbove: i } : {};
   }
   function o(s) {
-    const { value: i, error: l } = Qe(s.padding);
+    const { value: i, error: l } = mt(s.padding);
     if (l) throw new e(422, l);
     return i ? { padding: i } : {};
   }
   function u(s) {
-    const { value: i, error: l } = et(s.showWhen);
+    const { value: i, error: l } = Qe(s.showWhen);
     if (l) throw new e(422, l);
     return i ? { showWhen: i } : {};
   }
@@ -145,7 +145,7 @@ const Bt = (e) => e.logo && e.nav && !e.legal && !e.print && !e.social, Ut = (e)
   return (t.slice(0, n).replace(/<[^>]+>/g, " ") + t.slice(n)).replace(/&nbsp;|&#160;/gi, " ").replace(/&copy;|&#169;/gi, "©").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
 }, Kt = (e) => e?.editing?.locked === !0;
 function ze(e, t, n) {
-  return { ...Object.fromEntries((e?.fields || []).filter((o) => o.default !== void 0).map((o) => [o.key, nt(structuredClone(o.default), n)])), ...N(t) ? t : {} };
+  return { ...Object.fromEntries((e?.fields || []).filter((o) => o.default !== void 0).map((o) => [o.key, et(structuredClone(o.default), n)])), ...N(t) ? t : {} };
 }
 const Q = (e, t) => new RegExp(`\\s${t}="([^"]*)"`, "i").exec(e)?.[1];
 function J(e, t) {
@@ -164,7 +164,7 @@ function Ie(e, t, n) {
     if (p) return J(p, t);
     const b = r.indexOf("</mj-section>", f), c = (r.slice(Math.max(y, 0), b < 0 ? void 0 : b).match(/<mj-column\b/g) || []).length;
     return c > 1 ? Math.round(o / c) : null;
-  }, s = tt(r).elements.filter((f) => f.tag === "mj-image").map((f) => ({ keys: f.keys, tag: r.slice(f.start, f.open), start: f.start })), i = (f, g) => {
+  }, s = Je(r).elements.filter((f) => f.tag === "mj-image").map((f) => ({ keys: f.keys, tag: r.slice(f.start, f.open), start: f.start })), i = (f, g) => {
     const y = s.find((b) => f.every((c) => b.keys.includes(c))) || s.find((b) => b.keys.includes(f.at(-1)));
     return { width: (y ? J(Q(y.tag, "width"), t) ?? u(y.start) : null) ?? g ?? null, height: y ? J(Q(y.tag, "height"), t) : null };
   }, l = (f) => new RegExp(`background-url="\\{\\{\\{?\\s*${String(f).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.src\\s*\\}?\\}\\}"`).test(r), a = [], h = (f, g, y, p, b = null, c = {}) => {
@@ -312,7 +312,7 @@ function Se(e, t = () => !1) {
       let m = h.at(-1) || "";
       /^(?:(?:button|cta|article|story|event|order|registration|workspace|destination|link)\s+)*(?:url|link|destination)\s*:?[\s([]*$/i.test(m) ? m = `${h.at(-2) || ""} ${m}` : /^(?:(?:button|cta)\s*[:=]?\s*)?["']?(?:read more|learn more|read (?:story|article)(?: \d+)?|view details)["']?\s*:?[\s([]*$/i.test(m) ? m = `${h.at(-2) || ""} ${m}` : /^its\s+(?:url|link|destination)\b/i.test(m) && ((h.at(-2) || "").match(/\b(?:button|cta)\s+(?:label|text)\s*:/gi) || []).length === 1 && /\b(?:button|cta)\s+(?:label|text)\s*:\s*(?:'[^']{1,120}'|"[^"]{1,120}"|“[^”]{1,120}”)\s*$/i.test(h.at(-2)) && (m = `${h.at(-2)} ${m}`);
       const f = n.get(l) || { url: l, labels: [] };
-      for (const g of [pt(m), H(a.pathname)]) g && !f.labels.includes(g) && f.labels.length < 8 && f.labels.push(g);
+      for (const g of [ht(m), H(a.pathname)]) g && !f.labels.includes(g) && f.labels.length < 8 && f.labels.push(g);
       if (n.set(l, f), n.size >= 60) break;
     }
     if (n.size >= 60) break;
@@ -501,7 +501,7 @@ function dn(e, t) {
   const r = `${e.name || ""} ${e.category || ""} ${e.description || ""}`, o = String(e.template || "");
   if (X(e, ze(e, {}, t), t).chrome) return /* @__PURE__ */ new Set(["chrome"]);
   const u = e.fields || [], s = u.filter((f) => le(f) && !je(f)), i = u.filter((f) => le(f) && je(f)), l = u.filter((f) => f.type === "list"), a = u.filter((f) => f.type === "link"), h = Zt(e, t), m = Number(t?.layout?.width) > 0 ? Number(t.layout.width) : 600;
-  return (/\sborder(?:-[a-z]+)?="[^"]*\b(?:dashed|dotted)\b/i.test(o) || /border(?:-[a-z]+)?\s*:[^;"]*\b(?:dashed|dotted)\b/i.test(o) || gt.test(r)) && n.add("code"), fn.test(r) && n.add("quote"), !s.length && !l.length && i.length && !h.length && n.add("button"), h.length && !s.length && !i.length && !l.length && (n.add("picture"), h.length === 1 && (h[0].width ?? m) >= m * 0.9 && n.add("hero")), hn(e).length === 1 && !l.length && !n.has("code") && n.add("heading"), h.length && s.length && a.length && !n.has("code") && n.add("product"), s.some((f) => !He.test(f.key)) && !h.length && !i.length && !l.length && !n.has("code") && n.add("text"), a.length && n.add("linkable"), n;
+  return (/\sborder(?:-[a-z]+)?="[^"]*\b(?:dashed|dotted)\b/i.test(o) || /border(?:-[a-z]+)?\s*:[^;"]*\b(?:dashed|dotted)\b/i.test(o) || dt.test(r)) && n.add("code"), fn.test(r) && n.add("quote"), !s.length && !l.length && i.length && !h.length && n.add("button"), h.length && !s.length && !i.length && !l.length && (n.add("picture"), h.length === 1 && (h[0].width ?? m) >= m * 0.9 && n.add("hero")), hn(e).length === 1 && !l.length && !n.has("code") && n.add("heading"), h.length && s.length && a.length && !n.has("code") && n.add("product"), s.some((f) => !He.test(f.key)) && !h.length && !i.length && !l.length && !n.has("code") && n.add("text"), a.length && n.add("linkable"), n;
 }
 const pn = /lorem ipsum|add your cta|your headline here|placeholder/i, _e = /^(https?:\/\/(www\.)?example\.(com|org)(\/|$)|#$|https?:\/\/$)/i, Ae = (e) => /^(\{\{|\{%|\*\||%%|\[\[)/.test(String(e || "").trim()), gn = (e) => {
   const t = e.lastIndexOf(">") + 1;
@@ -511,7 +511,7 @@ function ae(e, t = 0, n = { nodes: 2e3 }, r = []) {
   if (!e || typeof e != "object" || t > 8 || --n.nodes < 0) return 0;
   if (Array.isArray(e)) return e.reduce((o, u) => o + ae(u, t + 1, n, r), 0);
   if (Le(e.src)) {
-    const o = ot(e.src);
+    const o = st(e.src);
     return o && r.push(o), 1;
   }
   return Object.values(e).reduce((o, u) => o + ae(u, t + 1, n, r), 0);
@@ -550,14 +550,14 @@ function yn({ document: e, blocks: t = [], errors: n = [], warnings: r = [], exp
       if (($.type === "text" || $.type === "rich_text") && typeof v == "string" && pn.test(gn(v)) && w.push([$.label, T]), ($.type === "text" || $.type === "rich_text") && typeof v == "string") for (const B of oe(v)) A.push([B.label, T]);
       $.type === "link" && typeof v == "string" && v && !Ae(v) && _e.test(v.trim()) && k.push([$.label, T]);
       const de = `${$.key} ${$.label}`;
-      if ($.type === "link" && $.required !== !0 && !String(v || "").trim() && (/button|cta/i.test(de) && (!D?.kind || D.kind === "button") || T.includes("[") && !D?.kind && bn(D) && !/unsub|prefer|social|facebook|instagram|twitter|tiktok|youtube|linkedin|pinterest/i.test(de)) && S.push([$.label, T]), ($.type === "rich_text" || lt(v)) && typeof v == "string")
+      if ($.type === "link" && $.required !== !0 && !String(v || "").trim() && (/button|cta/i.test(de) && (!D?.kind || D.kind === "button") || T.includes("[") && !D?.kind && bn(D) && !/unsub|prefer|social|facebook|instagram|twitter|tiktok|youtube|linkedin|pinterest/i.test(de)) && S.push([$.label, T]), ($.type === "rich_text" || ot(v)) && typeof v == "string")
         for (const B of v.matchAll(/href="([^"]*)"/g)) !Ae(B[1]) && (_e.test(B[1]) || !B[1].trim()) && k.push([`a link in ${$.label}`, T]);
     }), w.length && l("warning", "starter", `${d}: starter text in ${h(w.map(($) => $[0]))}${w.length > 1 ? ` (${w.length} parts)` : ""}`, c.id, w[0][1]), A.length && l("warning", "starter", `${d}: fill in ${ie(A.map(($) => $[0]))}`, c.id, A[0][1]);
     const E = Re(c.component, c.values), L = [], M = (c.component.fields || []).filter(($) => !E.has($.key)).map(($) => [$.key, ae($.type === "image" ? { src: c.values?.[$.key]?.src } : c.values?.[$.key], 0, void 0, L)]).filter(([, $]) => $), C = M.reduce(($, [, v]) => $ + v, 0), O = L.length && L.length <= 2 ? ` (${L.join("; ")})` : "";
     C && l("warning", "placeholder_image", `${d}: replace the ${C === 1 ? "placeholder image" : `${C} placeholder images`}${O}`, c.id, M[0][0]), k.length && l("warning", "link", `${d}: ${k.length} ${a(k.length, "link goes", "links go")} to a placeholder address`, c.id, k[0][1]);
     const Y = [...new Set(S.map(($) => $[0]))];
     S.length && l("warning", "link", `${d}: ${Y.join(", ")} ${a(Y.length, "is", "are")} empty${S.length > Y.length ? ` (${S.length} parts)` : ""}`, c.id, S[0][1]);
-    for (const $ of st(c.component, c.values))
+    for (const $ of tt(c.component, c.values))
       $.kind === "button" && l("warning", "link", `${d}: ${$.optional ? "Button is switched on but has no text" : "Button has no text"}`, c.id, $.key);
   }
   const m = (c) => {
@@ -596,7 +596,7 @@ function yn({ document: e, blocks: t = [], errors: n = [], warnings: r = [], exp
     (k || d.test(o || "")) && i.push({ level: "warning", check: "interactive", message: w, block: k?.id ?? null, field: null, mode: "warn" });
   };
   if (b("carousel", /class="[^"]*\bmj-carousel\b/, "Gmail and Outlook show this carousel’s first image, with no arrows."), b("accordion", /class="[^"]*\bmj-accordion\b/, "Gmail and Outlook show every row of this accordion open."), i.push(...kn({ document: e, blocks: t, knownProducts: u, siteFacts: s })), o != null) {
-    const c = rt(o), d = Pe(c);
+    const c = nt(o), d = Pe(c);
     l(d === "over" ? "error" : d === "near" ? "warning" : "info", "size", At(c));
   }
   return i;
@@ -648,7 +648,7 @@ function kn({ document: e, blocks: t = [], knownProducts: n = 0, siteFacts: r = 
       return typeof k == "string" && k.trim() && !g(k);
     }), b = t.filter((d) => !f(d).header && !f(d).logoAndLinks && !f(d).run);
     p ? b.indexOf(p) > 1 && m("headings", `${p.component.name}: the H1 isn’t at the top of the email`, p.id, e.headings[p.id]) : m("headings", "No H1: the email’s main headline isn’t a heading. Put it in a section with a headline at the top.");
-    const c = it().size;
+    const c = rt().size;
     for (const d of t) {
       const w = Math.max(0, ...[...String(d.component.template || "").matchAll(/<mj-text\b[^>]*\sfont-size="([\d.]+)px"/g)].map((k) => Number(k[1])));
       w > c && m("headings", `${d.component.name}: text at ${w}px is bigger than the H1 (${c}px)`, d.id);
@@ -742,7 +742,7 @@ function On(e, t = [], n = []) {
 }
 const En = /\{\{@@(unsubscribe|preferences)@@\}\}/, Oe = /unsub|opt[\s_-]?out|preferences|manage[\s_-]?subscription/i;
 function Ln(e) {
-  const t = dt(String(e || ""), { decodeEntities: !0 }), n = (o) => {
+  const t = ft(String(e || ""), { decodeEntities: !0 }), n = (o) => {
     const u = [], s = [o];
     for (; s.length; ) {
       const i = s.pop();
@@ -802,7 +802,7 @@ function Xe(e, t = []) {
   return t;
 }
 function Pn(e, t, n, r) {
-  const o = new RegExp(`${W.start}[${W.digits.join("")}]+${W.sep}|${W.end}|#eds-img-\\d+`, "g"), u = at(String(r || "")).replace(o, ""), s = n.blocks.flatMap((a) => Xe(a.values)).join(`
+  const o = new RegExp(`${W.start}[${W.digits.join("")}]+${W.sep}|${W.end}|#eds-img-\\d+`, "g"), u = it(String(r || "")).replace(o, ""), s = n.blocks.flatMap((a) => Xe(a.values)).join(`
 `), { checks: i, teamChecks: l } = Tn(e, t, { validation: n, html: u, basis: "preview", extraText: s });
   return { checks: i, teamChecks: l };
 }
@@ -856,9 +856,9 @@ function Fn(e, t = "light") {
 const Gn = (e) => Fn(e, "dark");
 async function Yn({ ds: e, pinned: t, document: n, appearance: r = "light", forceLight: o, checkContext: u = null }) {
   n = jt(n);
-  const s = ct({ forceLight: o }, e, n), i = mt(e, t);
+  const s = lt({ forceLight: o }, e, n), i = pt(e, t);
   let l;
-  const a = await ut(i, { ...n, forceLight: s }, { mjml2html: ft, mode: "preview", annotate: !0, placeholders: !0, onValidated: (f) => {
+  const a = await at(i, { ...n, forceLight: s }, { mjml2html: ct, mode: "preview", annotate: !0, placeholders: !0, onValidated: (f) => {
     l = f;
   } }), h = u && { teamPolicy: { version: 0, rules: Sn() }, ...u }, m = h && l ? Pn({ ...h, engine: i }, n, l, a.html) : {};
   return { ok: a.ok, html: r === "dark" ? Gn(a.html || "") : a.html, fieldMap: a.fieldMap, errors: a.errors, warnings: a.warnings, mjmlErrors: a.mjmlErrors, forceLight: s, ...m };

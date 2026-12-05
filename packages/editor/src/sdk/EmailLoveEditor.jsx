@@ -9,8 +9,9 @@
  * The frame is the Builder's: the top bar (undo, redo, save status), the icon rail on the left (Layers, Layouts, Blocks,
  * Components), the board in the middle with Desktop, Mobile preview and Dark mode preview side by side and its bottom
  * toolbar (select, hand, zoom, Fit all, images blocked, size), and the Style panel on the right (the email's settings,
- * or the selected section's). What needs Email Love's server isn't here: other emails, AI, comments, languages, test
- * sends, inbox previews, exports and pushes, live co-editing, approvals and Insights.
+ * or the selected section's). What needs Email Love's server isn't built in: test sends, AI and co-editing come only through
+ * the options below (testSend, ai, collab); other emails, comments, languages, inbox previews, exports and pushes,
+ * approvals and Insights aren't here.
  *
  * designSystem: without one, the Ultimate Email Design System (Core's starter). components: your own, in Core's format
  * (packages/core/FORMAT.md), added after the design system's; one that can't be used is left out and reported through
@@ -24,8 +25,14 @@
  *   assistant: async ({ prompt, document, designSystem, selected, history }) => ({ document, message, beforeYouSend })
  *                                                                               "Ask AI" in the top bar; its document
  *                                                                               replaces the email as one undoable change
- * @email-love/editor/hosted (hosted.js) gives images, testSend and ai that Email Love runs, on a hosted plan.
- * designSystem, components, assetBase, email, images and autosaveAfter are read once, when it opens; the callbacks are always the latest.
+ * collab: { start({ session, presence, report }) => { select, stop } }, for co-editing, which the editor doesn't do itself:
+ *   it shows who else is there and which section each has selected, and teammates' edits arrive through the session
+ *   (useCollab.js). Each browser still saves its own edits through email.save; onChange(document, { remote }) marks a
+ *   teammate's.
+ * @email-love/editor/hosted (hosted.js) gives images, testSend and ai that Email Love runs, on a hosted plan; co-editing
+ * on a hosted plan is a separate package (hostedEditor's coEditing option).
+ * designSystem, components, assetBase, email, images, collab and autosaveAfter are read once, when it opens; the callbacks
+ * are always the latest.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Blocks, Columns3, Copy, Layers, Redo2, Send, Sparkles, Trash2, Undo2 } from 'lucide-react'
@@ -66,6 +73,8 @@ import { rowColumnOnly } from '../../../core/src/edsContent.mjs'
 import { sectionStyle } from '../../../core/src/edsSectionSpace.mjs'
 import { editorComponent } from '../../../core/src/localLayoutSupport.js'
 import { createEditorSession } from './session.js'
+import { useCollab, remoteSelectionsOf } from './useCollab.js'
+import { PresenceAvatars } from '../components/eds2/editor/PresenceAvatars'
 import { addComponents } from '../../../core/src/components.js'
 import { changeBlock, editRow, setOptionalPart, setPart, setResponsiveStyle, setSpaceAbove } from './editorChanges'
 import logoSvg from './email-love-logo.svg?raw'
@@ -104,7 +113,7 @@ export function withComponents(designSystem, components) {
   return { ds, error }
 }
 
-export default function EmailLoveEditor({ designSystem, components, assetBase, email, images, modules = null, readOnly = false, autosaveAfter, name = '', onNameChange, onOpen, onChange, onError, testSend, ai, hostedBadge }) {
+export default function EmailLoveEditor({ designSystem, components, assetBase, email, images, modules = null, readOnly = false, autosaveAfter, name = '', onNameChange, onOpen, onChange, onError, testSend, ai, hostedBadge, collab }) {
   const latest = useRef({})
   latest.current = { onOpen, onChange, onError, onNameChange, testSend, ai }
   const [testing, setTesting] = useState(false)
@@ -141,6 +150,7 @@ export default function EmailLoveEditor({ designSystem, components, assetBase, e
   const [showDark, setShowDark] = useState(true)
   const [dragPoint, setDragPoint] = useState(null)
   const [inlineFields, setInlineFields] = useState(NONE)
+  const [typing, setTyping] = useState(false)
   const dropRef = useRef(null), layoutDropRef = useRef(null), inlineFocusRef = useRef(null), layerRevealRef = useRef(null), contentDrag = useRef(null)
   const docRef = useRef(null), rootRef = useRef(null)
 
@@ -160,7 +170,8 @@ export default function EmailLoveEditor({ designSystem, components, assetBase, e
     const stopState = opened.subscribe(next => { if (here) { setState({ status: next.status, error: next.error }); if (next.error) latest.current.onError?.(next.error) } })
     opened.ready.then(() => {
       if (!here) return
-      stop = opened.editor.subscribe(document => { docRef.current = document; setDoc(document); latest.current.onChange?.(document) })
+      // onChange hears teammates' edits too (co-editing), marked { remote: true }.
+      stop = opened.editor.subscribe((document, meta) => { docRef.current = document; setDoc(document); latest.current.onChange?.(document, { remote: Boolean(meta?.remote) }) })
       docRef.current = opened.editor.document
       setDoc(opened.editor.document)
       setSession(opened)
@@ -200,6 +211,9 @@ export default function EmailLoveEditor({ designSystem, components, assetBase, e
     }, WEIGH_AFTER)
     return () => { here = false; clearTimeout(timer) }
   }, [doc, session])
+
+  // Co-editing (the collab option): who else is in this email and where. Their edits arrive through the session.
+  const together = useCollab({ collab, session, selected, editing: typing })
 
   const componentPreviews = useComponentPreviews({ ds, document: doc })
   const byKey = useMemo(() => new Map(ds.components.map(component => [component.key, component])), [ds])
@@ -318,6 +332,7 @@ export default function EmailLoveEditor({ designSystem, components, assetBase, e
               </div>
               <div className="flex items-center gap-3 min-w-0 builder-toolbar-title" />
               <div className="flex items-center gap-2 flex-wrap builder-toolbar-actions">
+                {together.status !== 'off' && <PresenceAvatars people={together.people} retry={together.retry} status={together.status === 'connected' ? 'connected' : together.status === 'unavailable' || together.status === 'disconnected' ? 'offline' : 'connecting'} />}
                 {assistantOn && canEdit && <Button onClick={() => setAsking(true)}><Sparkles size={16} aria-hidden="true" />Ask AI</Button>}
                 {typeof testSend === 'function' && <Button onClick={() => setTesting(true)} disabled={!editor}><Send size={16} aria-hidden="true" />Send test</Button>}
               </div>
@@ -365,6 +380,7 @@ export default function EmailLoveEditor({ designSystem, components, assetBase, e
                   embedded imagesBlocked={live.imagesBlocked} overlayRoot={live.overlayRoot} viewportEl={live.viewportEl} viewVersion={live.viewVersion} onFrameWheel={live.onFrameWheel} onReveal={live.onReveal}
                   tokens={ds.tokens} html={preview?.html || ''} fieldMap={preview?.fieldMap || NONE} width={width} fullWidth={false} frameColor={background} pageColor="transparent" showActions={false}
                   blocks={doc.blocks.map(item => ({ ...item, name: componentFor(item)?.name || item.component }))} selected={selected} focusPath={focusPath}
+                  remoteSelections={remoteSelectionsOf(together.people, doc)} onEditingChange={setTyping}
                   localProjection={item => localLayoutProjection(item, componentFor(item), ds.tokens, normalizedLayoutTextStyle)} syncKey={ds}
                   liveStyles={(element, renderedBlock, item) => {
                     const options = { document: { blocks: [item] }, renderedDocument: { blocks: renderedBlock ? [renderedBlock] : [] }, componentFor, tokens: ds.tokens }

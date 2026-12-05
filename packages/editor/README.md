@@ -53,6 +53,7 @@ The editor has no server and sends nothing anywhere. Your app decides where emai
 | `autosaveAfter` | Milliseconds after a change (2000); `null` to save only when asked |
 | `testSend({ to, subject, html })` | Shows Send test in the top bar. The editor makes the HTML; your app sends it |
 | `ai` | `{ writeAltText(src, alt), suggestSubjects({ subject, preheader, text }), assistant({ prompt, document, designSystem, selected, history }) }`, each optional. Shows Write with AI under a picture's alt text, Suggest by the subject, and Ask AI in the top bar. Ask AI's `document` replaces the email as one change that Undo takes back |
+| `collab` | `{ start({ session, presence, report }) }`, returning `{ select(presence), stop() }`. For your own co-editing: the editor shows the people you `report({ status, people })` and outlines the sections they have selected, tells you this person's selection through `select`, and takes teammates' edits through `session.receive(ops)` and `session.refresh()` |
 
 The editor is the Email Love Builder's: layers, layouts, blocks and components on the left, the email at Desktop, Mobile and Dark mode side by side on a zoomable canvas, and the Style panel on the right. Live co-editing, comments, AI and accounts are not part of the editor. Add them in your own app if you want them: the session gives you the HTML, MJML and plain text to send, and every change through `onChange`.
 
@@ -67,7 +68,7 @@ const hosted = hostedEditor({ getToken: () => fetch('/your-server/email-love-tok
 <EmailLoveEditor {...hosted} email={email} />
 ```
 
-`hostedEditor({ getToken, ai: false })` leaves the AI buttons out. The editor itself still calls no server: only `hosted.js` does, and only when you import it. See [the hosted docs](https://help.emaillove.com/sdk/authentication).
+`hostedEditor({ getToken, ai: false })` leaves the AI buttons out. On Platform and up, live co-editing is a separate package that isn't open source: `hostedEditor({ getToken, coEditing })` with `coEditing` from `@email-love/co-editing`, and your server adds `"email"` (your id for the email) to its token request. The editor itself still calls no server: only `hosted.js` does, and only when you import it. See [the hosted docs](https://help.emaillove.com/sdk/authentication).
 
 ## Design systems
 

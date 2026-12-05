@@ -85,13 +85,14 @@ Live co-editing, test emails, AI and export to sending platforms aren't part of 
 
 - Pass `testSend({ to, subject, html })` and the editor shows Send test. It makes the HTML and your app sends it.
 - Pass `ai` (`writeAltText`, `suggestSubjects`, `assistant`, each optional) and it shows the AI buttons, run by your own functions.
+- Pass `collab` and it shows who else is in the email and which section each person has selected, with teammates' edits coming in through the session (`session.receive`, `session.refresh`).
 - `onChange` gives you every change, and the session gives you the HTML, MJML and plain text to send with any platform.
 
 See the [editor's README](packages/editor) for what each one takes and returns.
 
 ## Paid hosted version
 
-If you'd rather not run those parts yourself, Email Love has a paid hosted version of the SDK. It adds image hosting, test emails and AI (Ask AI drafts and edits, alt text, subject lines) through `@email-love/editor/hosted`. Live co-editing, Figma import and export to sending platforms are coming. It's free for your first 50 users a month, then plans start at $299 a month. Your server makes a short-lived editor token with a secret key, and the editor itself still calls no server. See [plans](https://emaillove.com/sdk) and the [hosted docs](https://help.emaillove.com/sdk/quick-start).
+If you'd rather not run those parts yourself, Email Love has a paid hosted version of the SDK. It adds image hosting, test emails and AI (Ask AI drafts and edits, alt text, subject lines) through `@email-love/editor/hosted`. Live co-editing is on Platform and up, through a separate package that isn't open source (`@email-love/co-editing`). Figma import and export to sending platforms are coming. It's free for your first 50 users a month, then plans start at $299 a month. Your server makes a short-lived editor token with a secret key, and the editor itself still calls no server. See [plans](https://emaillove.com/sdk) and the [hosted docs](https://help.emaillove.com/sdk/quick-start).
 
 ## Development
 
