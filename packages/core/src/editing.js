@@ -9,6 +9,7 @@
 import { componentLocked } from './edsComponentEditing.mjs'
 import { layoutColumns } from './edsLayoutOperations.mjs'
 import { newRowStyle } from './edsLayoutStyle.mjs'
+import { applyDocumentOps } from './edsDocumentOps.mjs'
 
 const clone = value => value === undefined ? undefined : JSON.parse(JSON.stringify(value))
 const at = (doc, id) => (doc?.blocks || []).findIndex(block => block.id === id)
@@ -96,9 +97,17 @@ export function setMeta(doc, { subject, preheader } = {}) {
  */
 export function createEditor({ document, historyLimit = 100, mergeWithin = 1000, now = Date.now } = {}) {
   let doc = clone(document) || { subject: '', preheader: '', blocks: [] }
+  // History steps are { doc, seq }: seq is how many teammates' edits (receive) the step had seen, so going back to it
+  // brings those edits along instead of undoing them.
   let past = [], future = [], lastKey = null, lastAt = 0, selected = null
+  let seq = 0, remote = []
   const listeners = new Set()
-  const tell = () => { for (const listener of listeners) listener(doc) }
+  const tell = (meta = {}) => { for (const listener of listeners) listener(doc, meta) }
+  const rebase = entry => remote.filter(batch => batch.seq > entry.seq).reduce((d, batch) => applyDocumentOps(d, batch.ops).document, entry.doc)
+  const prune = () => {
+    const oldest = Math.min(seq, ...past.map(entry => entry.seq), ...future.map(entry => entry.seq))
+    remote = remote.filter(batch => batch.seq > oldest)
+  }
 
   /** Any change: `change(document)` gives the next document (the same one for no change). */
   function apply(change, key = null) {
@@ -106,10 +115,11 @@ export function createEditor({ document, historyLimit = 100, mergeWithin = 1000,
     if (next === doc) return doc
     const time = now()
     if (!(key && key === lastKey && time - lastAt < mergeWithin)) {
-      past.push(doc)
+      past.push({ doc, seq })
       if (past.length > historyLimit) past.shift()
     }
     future = []
+    prune()
     lastKey = key
     lastAt = time
     doc = next
@@ -118,8 +128,8 @@ export function createEditor({ document, historyLimit = 100, mergeWithin = 1000,
   }
   const step = (from, to) => {
     if (!from.length) return doc
-    to.push(doc)
-    doc = from.pop()
+    to.push({ doc, seq })
+    doc = rebase(from.pop())
     lastKey = null
     tell()
     return doc
@@ -150,6 +160,26 @@ export function createEditor({ document, historyLimit = 100, mergeWithin = 1000,
     setMeta: (meta, key = 'meta') => apply(d => setMeta(d, meta), key),
     undo: () => step(past, future),
     redo: () => step(future, past),
+    /** A teammate's edit (documentOps, edsDocumentOps.mjs) made where you are: not an undo step of yours, and kept when
+     * you undo or redo your own. Listeners hear it with { remote: true }. */
+    receive(ops) {
+      if (!Array.isArray(ops) || !ops.length) return doc
+      const next = applyDocumentOps(doc, ops).document
+      seq += 1
+      remote.push({ seq, ops })
+      prune()
+      doc = next
+      tell({ remote: true })
+      return doc
+    },
+    /** The email as it is now somewhere else (opened again after a drop): undo starts over from here. */
+    reset(document) {
+      doc = clone(document) || { subject: '', preheader: '', blocks: [] }
+      past = []; future = []; remote = []; lastKey = null
+      tell({ remote: true })
+      return doc
+    },
+    /** listener(document, { remote }) after every change: remote for a teammate's edit (receive, reset). */
     subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener) },
   }
 }

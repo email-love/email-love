@@ -21,6 +21,7 @@
 import { createEditor } from '../../../core/src/editing.js'
 import { cleanDocument } from '../../../core/src/document.js'
 import { isSafeLink } from '../../../core/src/edsLinkTags.mjs'
+import { documentOps, applyDocumentOps, cleanLiveOps } from '../../../core/src/edsDocumentOps.mjs'
 
 export const AUTOSAVE_AFTER = 2000
 export const RETRY_AFTER = [1000, 3000, 8000]
@@ -36,16 +37,21 @@ export function createEditorSession({ designSystem, email = {}, images = {}, ass
   const listeners = new Set()
   let editor = null, stopListening = null, closed = false
   let status = 'loading', error = null
-  let savedAs = null, loading = null, saving = null, timer = null
+  // savedDoc: the email as the app has it (as far as this tab knows); savedAs: the same, written out. saves: how many
+  // saves have gone through, for co-editing to tell teammates (they catch up from the app's storage).
+  let savedAs = null, savedDoc = null, saves = 0, loading = null, saving = null, timer = null
 
-  const state = () => ({ status, error, document: editor?.document ?? null })
+  const state = () => ({ status, error, document: editor?.document ?? null, saves })
   function set(next, problem = null) {
     if (status === next && error === problem) return
     status = next
     error = problem
     for (const listener of listeners) listener(state())
   }
-  const written = () => JSON.stringify(editor.document)
+  // Written out with its keys in order, so the same email is the same text however its keys arrived (a teammate's edit
+  // adds a key at the end; the app's copy may have it elsewhere).
+  const written = (document = editor.document) => JSON.stringify(document, (key, value) => value && typeof value === 'object' && !Array.isArray(value)
+    ? Object.fromEntries(Object.keys(value).sort().map(name => [name, value[name]])) : value)
   const dirty = () => !!editor && written() !== savedAs
   const open = () => { if (closed) throw problem('SESSION_CLOSED', 'The editing session has ended.') }
 
@@ -66,6 +72,7 @@ export function createEditorSession({ designSystem, email = {}, images = {}, ass
       editor = createEditor({ document })
       // An email with nothing saved yet is saved the first time it's changed, not on opening.
       savedAs = written()
+      savedDoc = clone(editor.document)
       stopListening = editor.subscribe(changed)
       set('saved')
       return session
@@ -99,15 +106,52 @@ export function createEditorSession({ designSystem, email = {}, images = {}, ass
   }
 
   async function sendAll() {
+    let sent = false
     while (dirty()) {
       const document = editor.document, as = written()
       set('saving')
       await send(document)
       savedAs = as
+      savedDoc = clone(document)
+      sent = true
       if (closed) return
     }
     clearTimeout(timer)
+    if (sent) saves += 1
     set('saved')
+  }
+
+  /** A teammate's live edit (co-editing): shown, and counted as saved here, because it's theirs to save. Edits that
+   * aren't the documentOps shapes are refused (false); they arrive when the teammate saves (refresh). */
+  function receive(ops) {
+    if (closed || !editor) return false
+    const clean = cleanLiveOps(ops)
+    if (!clean) return false
+    savedDoc = applyDocumentOps(savedDoc, clean).document
+    savedAs = written(savedDoc)
+    editor.receive(clean)
+    return true
+  }
+
+  /** The email opened again from the app (after a drop, or a teammate's save), with this person's unsaved edits on top.
+   * Answers what changed here: the documentOps applied ([] for nothing), 'reset' when the email was replaced whole, or
+   * false when it wasn't opened or this person's edits can't be replayed (their next save then carries the whole email). */
+  async function refresh() {
+    if (closed || !editor || !email.open) return false
+    if (saving) await saving.catch(() => {})
+    const opened = await email.open()
+    if (closed || !editor || !opened) return false
+    const fresh = cleanDocument(clone(opened))
+    const mine = documentOps(savedDoc, editor.document)
+    if (mine === null) return false
+    const next = mine.length ? applyDocumentOps(fresh, mine).document : fresh
+    const toNext = documentOps(editor.document, next)
+    savedDoc = fresh
+    savedAs = written(fresh)
+    if (toNext === null) { editor.reset(next); return 'reset' }
+    if (toNext.length) editor.receive(toNext)
+    else changed()
+    return toNext
   }
 
   /** Saves now what isn't saved. Resolves once everything is; rejects, with the status 'save-failed', when the app won't take it. */
@@ -158,11 +202,12 @@ export function createEditorSession({ designSystem, email = {}, images = {}, ass
 
   const session = {
     ready: null,
-    load, save, upload, tools,
+    load, save, upload, tools, receive, refresh,
     get editor() { return editor },
     get status() { return status },
     get error() { return error },
     get dirty() { return dirty() },
+    get saves() { return saves },
     getJSON: () => { if (!editor) throw problem('NOT_OPEN', 'The email isn’t open yet.'); return clone(editor.document) },
     getHTML: () => exported('html'),
     getMJML: () => exported('mjml'),

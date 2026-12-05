@@ -1,6 +1,6 @@
 {
   "name": "@email-love/editor",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "A drag-and-drop email editor for your own app: design-system based, renders with MJML in the browser. Open source.",
   "license": "BSD-3-Clause",
   "author": "Email Love (https://www.emaillove.com)",

@@ -10,6 +10,9 @@
  * getToken asks the app's own server for an editor token (POST https://app.emaillove.com/api/sdk/v1/tokens with the
  * secret key) and returns it, as text or as { token, expiresAt }. It's asked again shortly before the token runs out,
  * and once more if Email Love says it has.
+ *
+ * Co-editing (Platform and up) is a separate package that isn't open source: hostedEditor({ getToken, coEditing }) with
+ * coEditing from @email-love/co-editing. It's given this client, for the email's room (collabRoom, authorizeRoom).
  */
 export const HOSTED_API = 'https://app.emaillove.com/api/sdk/v1'
 export const HOSTED_MAX_IMAGE_BYTES = 5 * 1024 * 1024
@@ -17,13 +20,24 @@ const RENEW_BEFORE = 60 * 1000
 
 const problem = (code, message, extra = {}) => Object.assign(new Error(message), { code, ...extra })
 
-/** When a token runs out, from its own exp claim (a JWT's middle part), or null when it can't be read. */
-export function tokenExpiry(token) {
+/** A token's claims (a JWT's middle part), or null when they can't be read. Read only: Email Love checks the token. */
+export function tokenClaims(token) {
   try {
     const part = String(token).split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
-    const { exp } = JSON.parse(atob(part.padEnd(part.length + (4 - part.length % 4) % 4, '=')))
-    return Number.isFinite(exp) ? exp * 1000 : null
+    const claims = JSON.parse(atob(part.padEnd(part.length + (4 - part.length % 4) % 4, '=')))
+    return claims && typeof claims === 'object' ? claims : null
   } catch { return null }
+}
+/** When a token runs out, from its own exp claim, or null when it can't be read. */
+export function tokenExpiry(token) {
+  const exp = tokenClaims(token)?.exp
+  return Number.isFinite(exp) ? exp * 1000 : null
+}
+const ROOM = /^sdk:(live|test):[1-9]\d{0,9}:[a-f0-9]{32}$/
+/** The co-editing room in a token (sdkHosting.js collabRoom), or null: the plan has no co-editing, or no email was named. */
+export function tokenRoom(token) {
+  const room = tokenClaims(token)?.room
+  return typeof room === 'string' && ROOM.test(room) ? room : null
 }
 
 export function hostedClient({ getToken, apiBase = HOSTED_API, request = (...args) => globalThis.fetch(...args), now = () => Date.now() } = {}) {
@@ -58,6 +72,14 @@ export function hostedClient({ getToken, apiBase = HOSTED_API, request = (...arg
       try { await token() } catch { return true }
       return badge
     },
+    /** The co-editing room for this email, or null (sdkHosting.js issueToken). Asks for a token if there isn't one. */
+    async collabRoom() {
+      try { return tokenRoom(await token()) } catch { return null }
+    },
+    /** A token for the co-editing room in the editor token, for @email-love/co-editing (POST /collab/auth). */
+    authorizeRoom(room) {
+      return call('/collab/auth', JSON.stringify({ room }), { 'Content-Type': 'application/json' })
+    },
     /** The picture on Email Love's CDN: { url, alt }. */
     async uploadImage(file) {
       const form = new FormData()
@@ -82,14 +104,15 @@ export function hostedClient({ getToken, apiBase = HOSTED_API, request = (...arg
   }
 }
 
-/** The editor's options for hosted pictures, test emails and AI, to spread onto <EmailLoveEditor> or mountEmailLoveEditor.
- * ai: false leaves the AI buttons out. */
+/** The editor's options for hosted pictures, test emails and AI, to spread onto <EmailLoveEditor> or
+ * mountEmailLoveEditor. ai: false leaves the AI buttons out. coEditing (from @email-love/co-editing) adds co-editing. */
 export function hostedEditor(options = {}) {
   const client = hostedClient(options)
   return {
     images: { upload: file => client.uploadImage(file), maxBytes: HOSTED_MAX_IMAGE_BYTES },
     testSend: message => client.sendTest(message),
     hostedBadge: () => client.showBadge(),
+    ...(typeof options.coEditing === 'function' ? { collab: options.coEditing(client) } : {}),
     ...(options.ai === false ? {} : { ai: {
       writeAltText: (src, alt) => client.writeAltText(src, alt),
       suggestSubjects: input => client.suggestSubjects(input),
